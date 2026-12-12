@@ -1,9 +1,7 @@
-# v2.0.33
+# v2.0.34
 
 ### 한국어
-
-- 공유 기록을 EzWoW 채널에서 주고받고, 대량 기록을 여러 프레임에 나눠 처리합니다.
+- 설정 창에서 항목 구분과 버튼, 언어 선택 메뉴를 보기 쉽게 다듬었습니다.
 
 ### English
-
-- Shared records now use the EzWoW channel, and large record batches are processed over multiple frames.
+- Refined section headings, buttons and the language menu in the settings window.
