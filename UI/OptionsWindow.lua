@@ -50,6 +50,7 @@ function SettingsDialog.buildFlatButton(parent, width, height, text, onClick)
     local actionBtn = CreateFrame("Button", nil, parent, BackdropTemplateMixin and "BackdropTemplate" or nil)
     actionBtn:SetSize(width, height)
     SettingsDialog.commitFlatBackdrop(actionBtn, STYLE.bgSub, STYLE.border)
+    if ns.Skin then ns.Skin.Button(actionBtn, text == "X" and "red") end
 
     local formatLocalizedLabel = actionBtn:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     formatLocalizedLabel:SetPoint("CENTER", 0, 0)
@@ -92,6 +93,7 @@ function SettingsDialog.buildSectionHeader(parent, yOffset)
     titleStr:SetPoint("LEFT", statusBar, "RIGHT", 7, 0)
     titleStr:SetTextColor(unpack(STYLE.accent))
     holder.title = titleStr
+    if ns.Skin then ns.Skin.Section(titleStr) end
 
     local line = holder:CreateTexture(nil, "ARTWORK")
     line:SetHeight(1)
@@ -138,6 +140,7 @@ function SettingsDialog.buildFlatCheckbox(parent, x, y, onToggle)
     editBox:SetSize(18, 18)
     editBox:SetPoint("LEFT", rowWidget, "LEFT", 0, 0)
     SettingsDialog.commitFlatBackdrop(editBox, STYLE.bgSub, STYLE.border)
+    if ns.Skin then ns.Skin.Input(editBox) end
 
     local fill = editBox:CreateTexture(nil, "ARTWORK")
     fill:SetSize(10, 10)
@@ -398,6 +401,7 @@ function SettingsDialog.openDonateDialog()
         donatePopup:SetScript("OnDragStart", donatePopup.StartMoving)
         donatePopup:SetScript("OnDragStop", donatePopup.StopMovingOrSizing)
         SettingsDialog.commitFlatBackdrop(donatePopup, STYLE.bgMain, STYLE.accent)
+        if ns.Skin then ns.Skin.Window(donatePopup) end
         if UISpecialFrames then table.insert(UISpecialFrames, "EzWoWFrameMoverDonatePopup") end
 
         local titleStr = donatePopup:CreateFontString(nil, "OVERLAY", "GameFontNormal")
@@ -419,6 +423,7 @@ function SettingsDialog.openDonateDialog()
         inputBox:SetTextInsets(8, 8, 0, 0)
         inputBox:SetAutoFocus(false)
         SettingsDialog.commitFlatBackdrop(inputBox, STYLE.bgSub, STYLE.border)
+        if ns.Skin then ns.Skin.Input(inputBox) end
         inputBox:SetScript("OnTextChanged", function(self, userInput)
             if userInput then self:SetText(ns.DONATE_URL); self:HighlightText() end
         end)
@@ -457,6 +462,7 @@ function ns:CreateSettingsWindow()
     windowFrame:SetScript("OnDragStart", windowFrame.StartMoving)
     windowFrame:SetScript("OnDragStop", windowFrame.StopMovingOrSizing)
     SettingsDialog.commitFlatBackdrop(windowFrame, STYLE.bgMain, STYLE.border)
+    if ns.Skin then ns.Skin.Window(windowFrame) end
     windowFrame:Hide()
 
     if type(UISpecialFrames) == "table" then
@@ -513,6 +519,7 @@ function ns:CreateSettingsWindow()
     accentLine:SetPoint("BOTTOMLEFT", headerRegion, "BOTTOMLEFT", 0, 0)
     accentLine:SetPoint("BOTTOMRIGHT", headerRegion, "BOTTOMRIGHT", 0, 0)
     SettingsDialog.assignSolidColor(accentLine, unpack(STYLE.accent))
+    if ns.Skin then ns.Skin.Header(headerRegion, accentLine) end
 
     local langLabel2 = windowFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     langLabel2:SetPoint("TOPLEFT", windowFrame, "TOPLEFT", 20, -70)
@@ -628,6 +635,7 @@ function ns:CreateSettingsWindow()
     statusBox:SetPoint("TOPRIGHT", windowFrame, "TOPRIGHT", -18, -565)
     statusBox:SetHeight(74)
     SettingsDialog.commitFlatBackdrop(statusBox, STYLE.bgSub, STYLE.border)
+    if ns.Skin then ns.Skin.Card(statusBox) end
 
     local statusText = statusBox:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     statusText:SetPoint("TOPLEFT", statusBox, "TOPLEFT", 12, -10)
@@ -672,6 +680,7 @@ function ns:CreateSettingsWindow()
     footerRegion:SetPoint("BOTTOMRIGHT", windowFrame, "BOTTOMRIGHT", -1, 1)
     footerRegion:SetHeight(40)
     SettingsDialog.commitFlatBackdrop(footerRegion, STYLE.bgSub, STYLE.border)
+    if ns.Skin then ns.Skin.Card(footerRegion) end
 
     windowFrame.btnDefaults = SettingsDialog.buildFlatButton(footerRegion, 136, 24, "", function()
         ns:ResetToDefaults()
